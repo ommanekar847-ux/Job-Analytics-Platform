@@ -33,3 +33,13 @@ htmlcov/
 
 # Streamlit
 .streamlit/secrets.toml
+echo # Additional exclusionsecho .env.*echo !.env.exampleecho .venv*/echo logs/echo New folder/echo project_files.txtecho project_structure.txtecho *_backup.pyecho *_backup.sql
+
+logs/
+*_backup.py
+*_backup.sql
+project_files.txt
+project_structure.txt
+New folder/
+.env.*
+!.env.example

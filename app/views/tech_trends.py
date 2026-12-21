@@ -46,8 +46,9 @@ def render():
                     fig = horizontal_bar(comp_df, x="job_count", y="skill_name", color=COLORS["primary"])
                     st.plotly_chart(fig, use_container_width=True)
                 with col2:
-                    st.markdown("#### Average Salary (USD)")
+                    st.markdown("#### Average Salary (INR)")
                     salary_df = comp_df[comp_df["avg_salary"].notna()].copy()
+                    salary_df["avg_salary"] = salary_df["avg_salary"] * 83
                     if not salary_df.empty:
                         fig = horizontal_bar(salary_df, x="avg_salary", y="skill_name", color=COLORS["secondary"])
                         st.plotly_chart(fig, use_container_width=True)

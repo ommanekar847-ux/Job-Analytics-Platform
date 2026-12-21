@@ -31,8 +31,10 @@ def render():
                 st.markdown("---")
                 section_header("Average Salary by City")
                 salary_cities = cities_df[cities_df["avg_salary"].notna()].copy()
+                salary_cities["avg_salary"] = salary_cities["avg_salary"] * 83
                 if not salary_cities.empty:
                     fig2 = horizontal_bar(salary_cities, x="avg_salary", y="city_label", color=COLORS["secondary"])
+                    fig2.update_layout(xaxis_title="Salary (INR)")
                     st.plotly_chart(fig2, use_container_width=True)
             else:
                 empty_state("No city data available")

@@ -28,7 +28,7 @@ def render():
         with col2:
             avg_df = queries.get_avg_salary(country=country, source_dataset=source)
             avg_sal = float(avg_df.iloc[0]["avg_salary"]) if not avg_df.empty and avg_df.iloc[0]["avg_salary"] else 0
-            metric_card("Average Salary", avg_sal, prefix="$")
+            metric_card("Average Salary", avg_sal * 83, prefix="₹")
 
         with col3:
             top_skill_df = queries.get_top_skill(country=country, source_dataset=source)
@@ -67,10 +67,12 @@ def render():
         col_left2, col_right2 = st.columns(2)
 
         with col_left2:
-            section_header("Salary Distribution (USD)")
+            section_header("Salary Distribution (INR)")
             sal_df = queries.get_salary_distribution(country=country, source_dataset=source)
+            sal_df["avg_salary_usd"] = sal_df["avg_salary_usd"] * 83
             if not sal_df.empty:
                 fig = histogram(sal_df, x="avg_salary_usd", nbins=40)
+                fig.update_layout(xaxis_title="Salary (INR)")
                 st.plotly_chart(fig, use_container_width=True)
             else:
                 empty_state("No salary data available")

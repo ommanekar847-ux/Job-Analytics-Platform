@@ -26,6 +26,8 @@ class JobRecord(BaseModel):
     extracted_skills: List[str] = []
     posted_date: Optional[str] = None
     source_dataset: str
+    external_job_id: Optional[str] = None
+    application_url: Optional[str] = None
 
     @field_validator("job_title")
     @classmethod
@@ -90,7 +92,11 @@ def validate_records(df) -> list:
             record = JobRecord(
                 job_title=row.get("job_title"),
                 company_name=row.get("company_name"),
-                company_type=row.get("company_type"),
+                company_type=(
+                    str(row.get("company_type"))
+                    if pd.notna(row.get("company_type"))
+                    else None
+                ),
                 company_rating=row.get("company_rating") if pd.notna(row.get("company_rating")) else None,
                 city=row.get("city", "Unknown"),
                 state=row.get("state") if pd.notna(row.get("state")) else None,
@@ -102,6 +108,17 @@ def validate_records(df) -> list:
                 extracted_skills=row.get("extracted_skills", []),
                 posted_date=str(row.get("posted_date")) if pd.notna(row.get("posted_date")) else None,
                 source_dataset=row.get("source_dataset", "unknown"),
+                external_job_id=(
+                str(row.get("external_job_id"))
+                if pd.notna(row.get("external_job_id"))
+                else None
+            ),
+
+            application_url=(
+                str(row.get("application_url"))
+                if pd.notna(row.get("application_url"))
+                else None
+),
             )
             valid_records.append(record)
         except Exception as e:

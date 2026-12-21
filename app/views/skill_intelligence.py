@@ -71,13 +71,14 @@ def render():
                 limit=25, country=country, source_dataset=source
             )
             if not scatter_df.empty:
+                scatter_df["avg_salary"] = scatter_df["avg_salary"] * 83
                 fig = scatter_plot(
                     scatter_df, x="job_count", y="avg_salary",
                     text="skill_name", size="job_count",
                 )
                 fig.update_layout(
                     xaxis_title="Job Demand (count)",
-                    yaxis_title="Average Salary (USD)",
+                    yaxis_title="Average Salary (INR)",
                 )
                 st.plotly_chart(fig, use_container_width=True)
             else:

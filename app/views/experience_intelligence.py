@@ -33,8 +33,10 @@ def render():
             with col2:
                 section_header("Salary by Experience Level")
                 sal_df = experience_analytics.get_salary_by_experience(country=country, source_dataset=source)
+                sal_df["avg_salary_usd"] = sal_df["avg_salary_usd"] * 83
                 if not sal_df.empty:
                     fig = box_plot(sal_df, x="level_name", y="avg_salary_usd")
+                    fig.update_layout(yaxis_title="Salary (INR)")
                     st.plotly_chart(fig, use_container_width=True)
                 else:
                     empty_state("No salary data available")

@@ -161,7 +161,7 @@ CUSTOM_CSS = """
     .page-title {
         font-size: 1.35rem;
         font-weight: 700;
-        color: #F1F5F9;
+        color: #1E293B;
         margin-bottom: 0;
         letter-spacing: -0.02em;
     }
@@ -177,7 +177,7 @@ CUSTOM_CSS = """
     .section-header {
         font-size: 0.9rem;
         font-weight: 600;
-        color: #E2E8F0;
+        color: #1E293B;
         margin-bottom: 0.5rem;
         padding-bottom: 0.4rem;
         border-bottom: 1px solid #1E293B;

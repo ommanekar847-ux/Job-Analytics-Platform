@@ -99,7 +99,7 @@ def render():
                     for skill in result["matching_skills"]:
                         demand = skill.get("job_count", 0)
                         salary = skill.get("avg_salary")
-                        salary_str = f" | ${salary:,.0f} avg" if salary else ""
+                        salary_str = f" | ₹{salary * 83:,.0f} avg" if salary else ""
                         st.markdown(
                             f'<span class="skill-tag match">{skill["skill_name"]}</span>'
                             f' <small style="color: #64748B;">{demand} jobs{salary_str}</small>',
@@ -115,7 +115,7 @@ def render():
                         demand = skill.get("job_count", 0)
                         salary = skill.get("avg_salary")
                         co_count = skill.get("co_occurrence_count")
-                        salary_str = f" | ${salary:,.0f} avg" if salary else ""
+                        salary_str = f" | ₹{salary * 83:,.0f} avg" if salary else ""
                         # Show co-occurrence hint when available (contextual path)
                         context_str = (
                             f" | in {co_count} jobs with your skills"
@@ -146,13 +146,15 @@ def render():
                     is_india=is_india,
                 )
 
+                rate = 83
+
                 col1, col2, col3 = st.columns(3)
                 with col1:
-                    st.metric("Low Estimate", f"${prediction['salary_low']:,.0f}")
+                    st.metric("Low Estimate", f"₹{prediction['salary_low'] * rate:,.0f}")
                 with col2:
-                    st.metric("Expected Salary", f"${prediction['predicted_salary']:,.0f}")
+                    st.metric("Expected Salary", f"₹{prediction['predicted_salary'] * rate:,.0f}")
                 with col3:
-                    st.metric("High Estimate", f"${prediction['salary_high']:,.0f}")
+                    st.metric("High Estimate", f"₹{prediction['salary_high'] * rate:,.0f}")
 
                 # Display CV Metrics
                 metrics = get_model_metrics()
@@ -163,8 +165,8 @@ def render():
                     cv_table_html = "<table class='cv-table'>"
                     cv_table_html += "<tr><th>Fold</th><th>R² Score</th><th>MAE</th><th>RMSE</th></tr>"
                     for i in range(metrics["cv_folds"]):
-                        cv_table_html += f"<tr><td>Fold {i+1}</td><td>{metrics['cv_r2_scores'][i]:.4f}</td><td>${metrics['cv_mae_scores'][i]:,.2f}</td><td>${metrics['cv_rmse_scores'][i]:,.2f}</td></tr>"
-                    cv_table_html += f"<tr><td><strong>Mean</strong></td><td><strong>{metrics['cv_r2_mean']:.4f} ± {metrics['cv_r2_std']:.4f}</strong></td><td><strong>${metrics['cv_mae_mean']:,.2f}</strong></td><td><strong>${metrics['cv_rmse_mean']:,.2f}</strong></td></tr>"
+                        cv_table_html += f"<tr><td>Fold {i+1}</td><td>{metrics['cv_r2_scores'][i]:.4f}</td><td>₹{metrics['cv_mae_scores'][i] * rate:,.2f}</td><td>₹{metrics['cv_rmse_scores'][i] * rate:,.2f}</td></tr>"
+                    cv_table_html += f"<tr><td><strong>Mean</strong></td><td><strong>{metrics['cv_r2_mean']:.4f} ± {metrics['cv_r2_std']:.4f}</strong></td><td><strong>₹{metrics['cv_mae_mean'] * rate:,.2f}</strong></td><td><strong>₹{metrics['cv_rmse_mean'] * rate:,.2f}</strong></td></tr>"
                     cv_table_html += "</table>"
                     
                     st.markdown(cv_table_html, unsafe_allow_html=True)
