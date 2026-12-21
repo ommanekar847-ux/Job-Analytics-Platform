@@ -1,193 +1,347 @@
-# 🧠 Tech Talent Intelligence Platform
+# 🧠 Job Analytics Platform
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=flat-square&logo=postgresql&logoColor=white)](https://postgresql.org)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.30+-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+### Job Market Analytics & Career Intelligence System
 
-An end-to-end analytics platform that processes **20,000+ tech job postings** from multiple data sources and generates actionable intelligence about skill demand, salary trends, hiring patterns, and career recommendations.
+**Python | PostgreSQL | Streamlit | Plotly | Pandas | Scikit-learn | REST API**
 
-> Built as a production-grade portfolio project showcasing Data Engineering, SQL, Machine Learning, and Software Engineering skills.
+## 📌 Project Overview
 
----
+Tech Talent Intelligence Platform is an end-to-end data analytics and data engineering platform designed to analyze technology job market trends using historical datasets and live job postings.
 
-## 🎯 What This Platform Does
+The platform provides actionable insights into skill demand, salary trends, hiring patterns, geographical opportunities, experience requirements, and career recommendations.
 
-| Question | Module |
+Unlike a standalone visualization dashboard, this platform integrates data extraction, transformation, validation, database management, analytics, and interactive visualization.
+
+## 📊 Project Statistics
+
+| Parameter | Details |
 |---|---|
-| What technologies are most in demand? | Skill Intelligence |
-| Which skills pay the highest salaries? | Salary Intelligence |
-| Which cities have the most opportunities? | Location Intelligence |
-| What experience level is most sought after? | Experience Intelligence |
-| How do technologies compare against each other? | Technology Trends |
-| What skills should I learn next? | Career Advisor |
+| Last confirmed job records | 11,404 |
+| Historical job records | 11,364 |
+| Live job records | 40 |
+| Skill dictionary | 146 skills |
+| Database tables | 7 |
+| Dashboard modules | 7 |
+| Experience categories | 4 |
+| Live API | Himalayas Jobs API |
+| Database | PostgreSQL |
 
----
+*Record counts reflect the last confirmed database snapshot and may increase with subsequent data ingestion.*
 
-## 🏗️ Architecture
+## 🎯 Project Objectives
 
+- Analyze current technology job market trends.
+- Identify the most in-demand technical skills.
+- Compare salary trends across skills and locations.
+- Understand experience-level requirements.
+- Integrate historical and live job market data.
+- Provide personalized career recommendations.
+- Automate data processing through an ETL pipeline.
+
+## 🏗️ System Architecture
+
+```text
+Historical Kaggle CSVs     Live Himalayas API
+          |                        |
+          +-----------+------------+
+                      |
+               Data Extraction
+                      |
+              Data Transformation
+                      |
+               Data Validation
+                      |
+             PostgreSQL Database
+                      |
+               Analytics Engine
+                      |
+          +-----------+------------+
+          |                        |
+   Streamlit Dashboard      Career Advisor
 ```
-Kaggle CSVs (3 datasets)
-    ↓
-ETL Pipeline (Extract → Transform → Validate → Load)
-    ↓
-PostgreSQL (7 normalized tables + indexes + views)
-    ↓
-Analytics Engine (6 service modules)  +  ML Model (Random Forest)
-    ↓
-Streamlit Dashboard (7 interactive pages, 20+ Plotly charts)
-```
-
----
 
 ## ✨ Key Features
 
-- **Multi-Source ETL Pipeline** — Ingests datasets (Global, India, etc.), harmonizes schemas, cleans, normalizes salaries to USD, extracts skills via 150+ keyword dictionary with domain mapping (e.g., Gen-AI, Data Science).
-- **Normalized PostgreSQL Schema** — 7 tables with foreign keys, indexes, and analytical views
-- **7 Interactive Dashboard Modules** — Executive overview, skill/salary/location/experience intelligence, tech trends, career advisor
-- **Enterprise UI Polish** — Clean dark mode aesthetic featuring the 'Inter' font, tabular numerals, and centralized sidebar routing (no emojis or default Streamlit styling).
-- **20+ Plotly Visualizations** — Bar charts, heatmaps, specialized domain treemaps, box plots, scatter plots, donut charts
-- **ML Salary Prediction with 5-Fold CV** — Random Forest model with interpretable binary skill features, validated using 5-Fold Cross Validation with transparent metrics (R², MAE, RMSE) displayed in the UI.
-- **Rule-Based Career Advisor** — Skill gap analysis comparing user profile against market demand
-- **India-Specific Filters** — Toggle to focus on Indian market insights, backed by fully mapped localized datasets.
-- **Docker Deployment** — One-command setup with Docker Compose
+### 1. Multi-Source Data Integration
 
----
+- Historical job market datasets
+- Live job postings through REST API
+- Unified data structure
+- Support for additional data sources
 
-## 🛠️ Tech Stack
+### 2. Automated ETL Pipeline
+
+- Data extraction
+- Data cleaning
+- Duplicate handling
+- Salary normalization
+- Skill extraction
+- Location standardization
+- Data validation
+- PostgreSQL data loading
+
+### 3. Live Job Market Integration
+
+The platform integrates the Himalayas Jobs API to retrieve current job postings.
+
+Available information may include:
+
+- Job title
+- Company name
+- Job location
+- Salary information
+- Job description
+- Application URL
+- Work mode
+
+Live records are processed through the ETL pipeline and stored in PostgreSQL. Dashboard insights reflect the latest successfully ingested data.
+
+### 4. Normalized Database
+
+The PostgreSQL database contains seven interconnected tables:
+
+| Table | Purpose |
+|---|---|
+| companies | Company information |
+| locations | Geographic information |
+| experience_levels | Experience categories |
+| skills | Technical skill information |
+| jobs | Job posting records |
+| salaries | Salary information |
+| job_skills | Job and skill relationships |
+
+### 5. Interactive Dashboard
+
+The platform contains seven interactive dashboard modules.
+
+| Module | Function |
+|---|---|
+| Executive Dashboard | Overall job market summary |
+| Skill Intelligence | Skill demand and relationships |
+| Salary Intelligence | Salary comparison and distribution |
+| Location Intelligence | Geographic hiring trends |
+| Experience Intelligence | Experience-level analysis |
+| Technology Trends | Technology demand comparison |
+| Career Advisor | Skill gap and career recommendations |
+
+### 6. Machine Learning Component
+
+The project includes a Random Forest-based salary prediction component.
+
+The model is designed to estimate salaries using relevant job characteristics and technical skills.
+
+Salary prediction requires sufficient training data and a successfully trained model.
+
+### 7. Career Recommendation System
+
+- User skill profile analysis
+- Market demand comparison
+- Skill gap identification
+- Recommended skills
+- Salary insights where available
+
+## 🛠️ Technology Stack
 
 | Layer | Technology |
 |---|---|
-| Language | Python 3.11+ |
-| Database | PostgreSQL 16 |
+| Programming Language | Python |
+| Database | PostgreSQL |
 | Data Processing | Pandas, NumPy |
-| Visualization | Plotly |
+| Data Visualization | Plotly |
 | Frontend | Streamlit |
-| Machine Learning | Scikit-learn (Random Forest) |
-| Validation | Pydantic |
-| ORM/DB | SQLAlchemy |
-| Deployment | Docker, Docker Compose |
-| Target Cloud | Render |
+| Machine Learning | Scikit-learn |
+| Data Validation | Pydantic |
+| Database Connectivity | SQLAlchemy |
+| API Integration | REST API, Requests |
+| Containerization | Docker, Docker Compose |
+| Version Control | Git and GitHub |
+| Development Environment | VS Code |
 
----
+## 📂 Project Structure
 
-## 🚀 Quick Start
+```text
+Job-Analytics-Platform/
+├── .streamlit/
+├── analytics/
+├── app/
+│   ├── components/
+│   ├── views/
+│   ├── main.py
+│   └── theme.py
+├── config/
+├── data/
+│   └── dictionaries/
+├── database/
+├── etl/
+│   ├── extractor.py
+│   ├── transformer.py
+│   ├── validators.py
+│   ├── loader.py
+│   ├── pipeline.py
+│   └── live_job_extractor.py
+├── ml/
+├── scripts/
+├── tests/
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+```
 
-### Prerequisites
+## 🚀 Installation and Setup
 
-- Python 3.11+
-- Docker & Docker Compose
-- Git
-
-### 1. Clone & Setup
+### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/tech-talent-intelligence-platform.git
-cd tech-talent-intelligence-platform
+git clone https://github.com/ommanekar847-ux/Job-Analytics-Platform.git
+cd Job-Analytics-Platform
+```
 
-# Create virtual environment
+### Step 2: Create a Virtual Environment
+
+```bash
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+```
 
-# Install dependencies
+Activate on Windows:
+
+```cmd
+venv\Scripts\activate
+```
+
+Activate on Linux or macOS:
+
+```bash
+source venv/bin/activate
+```
+
+### Step 3: Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 2. Start PostgreSQL
+### Step 4: Configure Environment Variables
+
+On Windows:
+
+```cmd
+copy .env.example .env
+```
+
+Configure the PostgreSQL database connection and any required API credentials in the `.env` file.
+
+Never publish private credentials to GitHub.
+
+### Step 5: Start PostgreSQL
+
+Use an existing PostgreSQL installation or start the database using Docker:
 
 ```bash
 docker-compose up -d db
 ```
 
-### 3. Initialize Database
+### Step 6: Initialize the Database
 
 ```bash
 python scripts/setup_database.py
 ```
 
-### 4. Download Datasets
+### Step 7: Prepare Historical Datasets
 
-Download CSV files from Kaggle and place them in `data/raw/`:
-- [India Tech Jobs 2024-26](https://www.kaggle.com/) → `data/raw/india_tech_jobs.csv`
-- [Global AI Job Market 2025](https://www.kaggle.com/) → `data/raw/global_ai_jobs.csv`
-- [SE Jobs & Salaries 2024](https://www.kaggle.com/) → `data/raw/se_salaries.csv`
+Create the `data/raw/` directory and place the supported CSV datasets inside it.
 
-### 5. Run ETL Pipeline
+Supported datasets include:
+
+- India Tech Jobs 2024–26
+- Global AI Job Market 2025
+- Software Engineer Jobs and Salaries 2024
+
+Raw datasets are excluded from the GitHub repository and must be obtained separately.
+
+### Step 8: Run the ETL Pipeline
 
 ```bash
 python scripts/run_etl.py
 ```
 
-### 6. Train ML Model (Optional)
+### Step 9: Train the ML Model (Optional)
 
 ```bash
 python scripts/train_model.py
 ```
 
-### 7. Launch Dashboard
+### Step 10: Launch the Dashboard
 
 ```bash
-streamlit run app/main.py
+python -m streamlit run app/main.py
 ```
 
-Open http://localhost:8501 in your browser.
+Open the application in your browser:
 
----
+http://localhost:8501
 
-## 🐳 Docker (Full Stack)
+## 📈 Dashboard Visualizations
 
-```bash
-# Start everything (PostgreSQL + Streamlit)
-docker-compose up --build
+- KPI cards
+- Interactive bar charts
+- Salary distribution histograms
+- Box plots
+- Donut charts
+- Skill co-occurrence heatmaps
+- Technology treemaps
+- Scatter plots
+- Comparative analytics
 
-# Initialize database and run ETL
-docker-compose exec app python scripts/setup_database.py
-docker-compose exec app python scripts/run_etl.py
-```
+## 🔍 How This Project Differs from a Standalone BI Dashboard
 
----
+| Feature | Tech Talent Intelligence Platform |
+|---|---|
+| Custom ETL pipeline | Python-based |
+| Database | Normalized PostgreSQL |
+| Live data | REST API integration |
+| Data validation | Pydantic |
+| Machine learning | Salary prediction component |
+| Career recommendations | Rule-based analysis |
+| User interface | Custom Streamlit application |
+| Source code | Version-controlled Python modules |
 
-## 📁 Project Structure
+## 🧪 Testing
 
-```
-├── config/          # Settings, logging configuration
-├── data/            # Raw CSVs, skill dictionary, location mapping
-├── database/        # Schema, connection manager, SQL queries
-├── etl/             # Extract, Transform, Validate, Load modules
-├── analytics/       # Business logic for each dashboard module
-├── ml/              # Salary prediction model
-├── app/             # Streamlit pages, components, theme
-├── tests/           # Unit tests
-├── scripts/         # CLI entry points
-├── docs/            # Resume bullets, interview prep
-└── docker-compose.yml
-```
-
----
-
-## 🧪 Running Tests
+Run the available test suite:
 
 ```bash
 pytest tests/ -v
 ```
 
+## 🔐 Data Security
+
+- Environment-based configuration
+- Private credentials excluded from Git tracking
+- Raw datasets excluded from the repository
+- Database connection configuration
+- Structured data validation
+
+## 🔮 Future Enhancements
+
+- Expand live job data coverage
+- Integrate additional job market APIs
+- Automated scheduled data ingestion
+- Advanced salary prediction
+- Resume-based skill gap analysis
+- Job recommendation engine
+- Historical trend forecasting
+- Cloud deployment
+
+
+**Domain:** Data Science, Data Engineering, Job Market Analytics and Machine Learning
+
+## 🔗 GitHub Repository
+
+https://github.com/ommanekar847-ux/Job-Analytics-Platform
+
 ---
 
-## 📊 Dashboard Modules
-
-| Module | Visualizations |
-|---|---|
-| Executive Dashboard | KPI cards, bar chart, donut chart, histogram |
-| Skill Intelligence | Top skills, **Domain/Category Treemaps**, co-occurrence heatmap, scatter |
-| Salary Intelligence | Distribution, by skill, by city, box plots |
-| Location Intelligence | Top cities, work mode, skills by city |
-| Experience Intelligence | Level distribution, salary by level, skills by level |
-| Technology Trends | Tech comparison, landscape treemap, full ranking |
-| Career Advisor | Skill gap analysis, salary prediction, **5-Fold CV Validation Table** |
-
----
-
-## 📄 License
-
-MIT License — see [LICENSE](LICENSE) for details.
+**Job Analytics — Transforming Job Market Data into Career Intelligence.**
